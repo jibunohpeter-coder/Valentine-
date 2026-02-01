@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  width: 350px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+.photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ff4d6d;
+}
+
+h1 {
+  color: #e63946;
+  font-size: 22px;
+}
+
+.emojis {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #ccc;
+  position: relative;
+}
+
+textarea {
+  width: 100%;
+  height: 70px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  margin-top: 10px;
+  resize: none;
+}
+
+.reply {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Optional background music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <img src="daniella.jpg" class="photo">
+
+  <h1>Daniella 💖<br>Will you be my Valentine?</h1>
+
+  <div class="emojis">💘💝💐🥰😍❤️</div>
+
+  <button class="yes" onclick="yesAnswer()">YES 💕</button>
+  <button class="no" id="noBtn">NO 🙈</button>
+
+  <textarea id="reply" placeholder="Write something sweet 💌"></textarea>
+
+  <button class="yes" onclick="sendReply()">Send Reply 💖</button>
+
+  <div class="reply" id="output"></div>
+</div>
+
+<script>
+const yourWhatsApp = "2349067840386"; // 🔴 PUT YOUR NUMBER HERE
+
+function yesAnswer() {
+  const text = encodeURIComponent("She said YES 💖🥰 — Happy Valentine’s!");
+  window.open(`https://wa.me/${yourWhatsApp}?text=${text}`, "_blank");
+}
+
+function sendReply() {
+  const msg = document.getElementById("reply").value;
+  if (msg.trim() === "") {
+    alert("Please write something sweet 💖");
+    return;
+  }
+  const text = encodeURIComponent("Valentine reply from Daniella 💖:\n\n" + msg);
+  window.open(`https://wa.me/${yourWhatsApp}?text=${text}`, "_blank");
+}
+
+/* NO button runs away 😏 */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+/* Hearts animation */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
